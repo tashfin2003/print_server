@@ -4,7 +4,7 @@
 
 A Linux-based network printing solution built with Ubuntu, CUPS, Python, and Flask.
 
-------------------------------------------------------------------------
+
 
 ## 📌 Overview
 
@@ -82,7 +82,7 @@ managing individual users' access to the PDF printing service.
 **Note:** The current administration panel manages PDF printer
 permissions. Physical printer access is managed separately through CUPS.
 
-------------------------------------------------------------------------
+
 
 ## 🏗️ System Architecture
 
@@ -134,7 +134,7 @@ flowchart TD
     privileges.
 6.  The helper updates the CUPS PDF printer's allowed-user list.
 
-------------------------------------------------------------------------
+
 
 ## 🛠️ Technologies Used
 
@@ -154,7 +154,7 @@ flowchart TD
   Systemd        Background service management
   VirtualBox     Virtualized server environment
 
-------------------------------------------------------------------------
+
 
 ## 📁 Project Structure
 
@@ -208,7 +208,7 @@ The development environment uses Oracle VirtualBox to run Ubuntu as a
 virtual machine. USB printer integration uses VirtualBox USB passthrough
 to make a host-connected printer available to the Ubuntu guest.
 
-------------------------------------------------------------------------
+
 
 ## 💻 Usage
 
@@ -275,7 +275,7 @@ ls -lah ~/Lab_Project/
 systemctl status pdf-monitor.service
 ```
 
-------------------------------------------------------------------------
+
 
 ## 🔐 Security and Access Management
 
@@ -296,7 +296,7 @@ printer submission permissions.
 The system is designed for a trusted local network. Additional security
 hardening is recommended before production deployment.
 
-------------------------------------------------------------------------
+
 
 ## ⚠️ Current Limitations
 
@@ -314,7 +314,7 @@ hardening is recommended before production deployment.
 6.  **Scalability:** Larger environments with multiple printers and many
     users require further testing and optimization.
 
-------------------------------------------------------------------------
+
 
 ## 🔮 Future Improvements
 
@@ -329,7 +329,7 @@ hardening is recommended before production deployment.
 -   Exploring deployment in larger institutional and organizational
     networks.
 
-------------------------------------------------------------------------
+
 
 ## 🎓 Learning Outcomes
 
@@ -349,7 +349,7 @@ This project provided practical experience in:
 The project demonstrates how different operating system components and
 technologies can work together to solve a practical problem.
 
-------------------------------------------------------------------------
+
 
 ## 🙌 Acknowledgements
 
@@ -360,7 +360,7 @@ Special thanks to our faculty members and teammates for their guidance,
 collaboration, and support throughout the development and implementation
 process.
 
-------------------------------------------------------------------------
+
 
 **Built with Linux, Python, and a passion for learning.**
 
