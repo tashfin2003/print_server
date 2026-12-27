@@ -1,0 +1,16 @@
+[Unit]
+Description=Automatic CUPS PDF Monitoring Service
+After=network.target cups.service
+Requires=cups.service
+
+[Service]
+Type=simple
+User=tashfin
+Group=printusers
+WorkingDirectory=/home/tashfin/Lab_Project
+ExecStart=/usr/bin/python3 /home/tashfin/Lab_Project/copy_pdfs.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

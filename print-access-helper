@@ -1,0 +1,78 @@
+#!/bin/bash
+
+PRINTER="PDF"
+ADMIN="tashfin"
+
+ACTION="$1"
+USERNAME="$2"
+
+# Validate username
+if [[ ! "$USERNAME" =~ ^[a-z_][a-z0-9_-]*[$]?$ ]]; then
+    echo "Invalid username"
+    exit 1
+fi
+
+# Check whether user exists
+if ! getent passwd "$USERNAME" >/dev/null; then
+    echo "User does not exist"
+    exit 1
+fi
+
+# Admin account cannot be blocked
+if [[ "$ACTION" == "block" && "$USERNAME" == "$ADMIN" ]]; then
+    echo "Admin account cannot be blocked"
+    exit 1
+fi
+
+# Get currently allowed users
+get_allowed_users() {
+    lpstat -l -p "$PRINTER" |
+    awk '
+        /Users allowed:/ {found=1; next}
+        /Forms allowed:/ {found=0}
+        found && NF {print $1}
+    '
+}
+
+mapfile -t USERS < <(get_allowed_users)
+
+case "$ACTION" in
+
+    allow)
+        USERS+=("$USERNAME")
+        ;;
+
+    block)
+        NEW_USERS=()
+
+        for user in "${USERS[@]}"; do
+            if [[ "$user" != "$USERNAME" ]]; then
+                NEW_USERS+=("$user")
+            fi
+        done
+
+        USERS=("${NEW_USERS[@]}")
+        ;;
+
+    *)
+        echo "Invalid action"
+        exit 1
+        ;;
+esac
+
+# Remove duplicate usernames
+mapfile -t USERS < <(printf '%s\n' "${USERS[@]}" | sort -u)
+
+# Admin must always remain authorized
+if [[ ! " ${USERS[*]} " =~ " $ADMIN " ]]; then
+    echo "Admin permission cannot be removed"
+    exit 1
+fi
+
+# Build comma-separated list
+ALLOWED=$(IFS=,; echo "${USERS[*]}")
+
+# Update CUPS permissions
+lpadmin -p "$PRINTER" -u "allow:$ALLOWED"
+
+echo "Permission updated successfully"

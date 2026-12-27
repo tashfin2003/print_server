@@ -1,0 +1,1 @@
+tashfin ALL=(root) NOPASSWD: /usr/local/sbin/print-access-helper

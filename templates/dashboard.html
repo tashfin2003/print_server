@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Print Access Manager</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <header>
+        <div>
+            <h1>Print Access Manager</h1>
+            <p>Administrator Dashboard</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('logout') }}">
+            <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token() }}">
+            <button type="submit" class="logout-button">
+                Logout
+            </button>
+        </form>
+    </header>
+
+    <section class="welcome-box">
+        <h2>Welcome, Administrator!</h2>
+        <p>Manage Linux users and control their printer access.</p>
+    </section>
+
+    <section class="printer-box">
+        <h2>Printer Information</h2>
+        <p><strong>Printer Name:</strong> PDF</p>
+        <p><strong>Printer Type:</strong> CUPS-PDF</p>
+        <p><strong>Status:</strong> Network Print Server</p>
+    </section>
+
+    <section class="users-box">
+
+        <h2>User Access Management</h2>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="notice">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <table class="user-table">
+
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Print Permission</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for user in users %}
+
+                <tr>
+
+                    <td>{{ user.username }}</td>
+
+                    <td>
+                        {% if user.allowed %}
+                            <span class="status allowed">Allowed</span>
+                        {% else %}
+                            <span class="status blocked">Blocked</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+
+                        {% if user.is_admin %}
+
+                            <span class="admin-label">Admin</span>
+
+                        {% elif user.allowed %}
+
+                            <form method="POST"
+                                  action="{{ url_for('update_access') }}">
+
+                                <input type="hidden"
+                                       name="csrf_token"
+                                       value="{{ csrf_token() }}">
+
+                                <input type="hidden"
+                                       name="username"
+                                       value="{{ user.username }}">
+
+                                <input type="hidden"
+                                       name="action"
+                                       value="block">
+
+                                <button type="submit"
+                                        class="block-button">
+                                    Block
+                                </button>
+
+                            </form>
+
+                        {% else %}
+
+                            <form method="POST"
+                                  action="{{ url_for('update_access') }}">
+
+                                <input type="hidden"
+                                       name="csrf_token"
+                                       value="{{ csrf_token() }}">
+
+                                <input type="hidden"
+                                       name="username"
+                                       value="{{ user.username }}">
+
+                                <input type="hidden"
+                                       name="action"
+                                       value="allow">
+
+                                <button type="submit"
+                                        class="allow-button">
+                                    Allow
+                                </button>
+
+                            </form>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+                {% if not users %}
+                    <tr>
+                        <td colspan="3">No eligible users found.</td>
+                    </tr>
+                {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+</div>
+
+</body>
+</html>
