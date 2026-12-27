@@ -2,14 +2,7 @@
 
 ### Centralized Physical Printing, PDF Management & User Access Control
 
-```{=html}
-<p align="center">
-```
-A Linux-based network printing solution built with Ubuntu, CUPS, Python,
-and Flask.
-```{=html}
-</p>
-```
+A Linux-based network printing solution built with Ubuntu, CUPS, Python, and Flask.
 
 ------------------------------------------------------------------------
 
