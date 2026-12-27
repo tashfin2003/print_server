@@ -369,15 +369,10 @@ process.
 
 ------------------------------------------------------------------------
 
-```{=html}
-<p align="center">
-```
-`<strong>`{=html}Built with Linux, Python, and a passion for
-learning.`</strong>`{=html} `<br>`{=html} `<sub>`{=html}Linux-Based
-Network Print Server \| Operating Systems Project`</sub>`{=html}
-```{=html}
-</p>
-```
+**Built with Linux, Python, and a passion for learning.**
+
+*Linux-Based Network Print Server | Operating Systems Project*
+
 ### 🏷️ Topics
 
 `linux` `ubuntu` `network-printing` `cups` `python` `flask` `automation`
